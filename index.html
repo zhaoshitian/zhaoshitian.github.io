@@ -1,529 +1,305 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Shitian Zhao">
+  <meta name="description" content="Shitian Zhao is a computer science PhD student at Rice University working on reinforcement learning and generative modeling.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shitian Zhao — Rice University">
+  <meta property="og:description" content="Research in reinforcement learning and generative modeling.">
+  <meta property="og:url" content="https://zhaoshitian.github.io/">
+  <meta property="og:image" content="https://zhaoshitian.github.io/images/zst.jpg">
+  <meta property="og:image:alt" content="Shitian Zhao">
+  <title>Shitian Zhao — Rice University</title>
+  <link rel="canonical" href="https://zhaoshitian.github.io/">
+  <link rel="icon" href="images/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="stylesheet.css">
+  <script src="homepage.js" defer></script>
+</head>
 
-    <title>Shitian Zhao</title>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="layout header-inner">
+      <a class="site-mark" href="#top" aria-label="Shitian Zhao, home">SZ</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#news">News</a>
+        <a href="#background">Background</a>
+      </nav>
+    </div>
+  </header>
 
-    <meta name="author" content="Shitian Zhao">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    
-    <!-- 新增的用于实现Tab切换的样式 -->
-    <style>
-      .tab-container {
-        display: flex;
-        gap: 20px;
-        border-bottom: 1px solid #ddd;
-        margin-bottom: 20px;
-        padding-bottom: 10px;
-      }
-
-      .tab-btn {
-        background: none;
-        border: none;
-        font-size: 18px;
-        font-weight: bold;
-        color: #555;
-        cursor: pointer;
-        padding: 5px 10px;
-        transition: all 0.3s ease;
-        font-family: sans-serif; /* 保持字体一致 */
-      }
-
-      .tab-btn:hover {
-        color: #000;
-      }
-
-      .tab-btn.active {
-        color: #d94d2e; /* 选中颜色，可根据喜好修改 */
-        border-bottom: 3px solid #d94d2e;
-      }
-
-      /* 隐藏元素的类 */
-      .hidden-section {
-        display: none;
-      }
-    </style>
-    
-    <!-- 脚本逻辑 -->
-    <script>
-      function switchTab(tabName) {
-        // 1. 获取所有 tbody 元素
-        const highlightBody = document.getElementById('pubs-highlight');
-        const otherBody = document.getElementById('pubs-other');
-        const blogBody = document.getElementById('pubs-blogs');
-
-        // 2. 获取所有按钮并移除 active 样式
-        const buttons = document.querySelectorAll('.tab-btn');
-        buttons.forEach(btn => btn.classList.remove('active'));
-
-        // 3. 根据点击的 tabName 设置显示/隐藏逻辑
-        if (tabName === 'highlight') {
-          highlightBody.style.display = '';
-          otherBody.style.display = 'none';
-          blogBody.style.display = 'none';
-          buttons[0].classList.add('active'); // 高亮第一个按钮
-        } 
-        else if (tabName === 'all') {
-          highlightBody.style.display = '';
-          otherBody.style.display = ''; // 显示其他论文
-          blogBody.style.display = 'none';
-          buttons[1].classList.add('active'); // 高亮第二个按钮
-        } 
-        else if (tabName === 'blog') {
-          highlightBody.style.display = 'none';
-          otherBody.style.display = 'none';
-          blogBody.style.display = '';
-          buttons[2].classList.add('active'); // 高亮第三个按钮
-        }
-      }
-    </script>
-  </head>
-
-  <body>
-    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:80%;vertical-align:middle">
-                <p class="name" style="text-align: center;">
-                  Shitian Zhao (赵世天)
-                </p>
-        <p>I am a CS PhD at Rice University, advised by <a href="https://weichen582.github.io/">Professor Chen Wei</a>.</p>
-        <p>Previously I was a research intern in Shanghai AI Lab, in my gap year, mentored by <a href="https://kpzhang93.github.io/">Kaipeng Zhang</a>.
-        <br>
-        I got my bachelor degree in the summer of 2024 from <a href="https://english.ecnu.edu.cn/">East China Normal University</a>, supervised by Professor <a href="https://wangyan921.github.io/">Yan Wang</a>. And I was an intern in <a href="https://ccvl.jhu.edu/">CCVL</a>@Johns Hopkins University, supervised by <a href="https://www.cs.jhu.edu/~ayuille/">Bloomberg Distinguished Professor Alan Yuille</a> and <a href="https://lizw14.github.io/">Zhuowan Li</a>.
-                </p>
-        <p>Email: zhaosh5t5an@gmail.com
-        </p>
-                <p style="text-align:center">
-                  <a href="https://drive.google.com/file/d/1_-pErNS177istz4mgLH4mMg-Wfeptwmr/view?usp=sharing">CV</a> &nbsp;/&nbsp;
-                  <a href="https://scholar.google.com/citations?user=84t2PkoAAAAJ&hl=en">G-Scholar</a> &nbsp;/&nbsp;
-                  <a href="https://twitter.com/zst96687522">Twitter</a> &nbsp;/&nbsp;
-          <a href="https://www.linkedin.com/in/%E4%B8%96%E5%A4%A9-%E8%B5%B5-6481b4213/">LinkedIn</a> &nbsp;/&nbsp;
-                  <a href="https://github.com/zhaoshitian/">Github</a> &nbsp;/&nbsp;
-          <a href="https://huggingface.co/stzhao">HuggingFace</a>
-                </p>
-              </td>
-              <td style="padding:0%;width:100%;max-width:100%">
-                <a href="images/zst.jpg"><img style="width:100%;max-width:100%" alt="profile photo" src="images/zst.jpg" class="hoverZoomLink"></a>
-              </td>
-            </tr>
-          </tbody></table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-              <td style="padding:10px;width:100%;vertical-align:middle">
-            <p>"A central problem in machine learning involves modeling complex data-sets using highly flexible families of probability distributions in which learning, sampling, inference, and evaluation are still analytically or computationally tractable."</p>
-            <p>--- 《Deep Unsupervised Learning using Nonequilibrium Thermodynamics》</p>
-              </td>
-          </tr>
-      </tbody></table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-              <td style="padding:10px;width:100%;vertical-align:middle">
-            <p>Now, I do fundamental AI research, e.g., reinforcement learning, generative modeling, etc. Besides, I am learning more about infra and mathametics. Just send emails to me if you want to talk about research, life, stuff. </p>
-              </td>
-          </tr>
-      </tbody></table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-              <td style="padding:10px;width:100%;vertical-align:middle">
-                  <!-- <p>
-                    <font color="orange"><strong>Application</strong></font>: I am currently in the process of applying for a PhD program in Artificial Intelligence for 2026fall. If you are also applying or are interested in talking about research, please do not hesitate to contact me! I am more than happy to connect and share insights.</p> -->
-              </td>
-          </tr>
-      </tbody></table>
-        
-          <!-- <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-              <td style="padding:20px;width:100%;vertical-align:middle">
-                <h2>Research</h2>
-        <p>
-        My Long-Term Research Interests include:
-        </p>
-        <ul>
-          <li><strong>Multi-modality Generative Models</strong>: Modeling multi-modal content in the generative way, under various paradigms, e.g., autoregressive model, diffusion model, etc.<br><a href="https://arxiv.org/abs/2408.02657">Lumina-mGPT</a>, <a href="https://arxiv.org/abs/2402.05935">SPHINX-X</a></li>
-          <li><strong>General Instructable Agent</strong>: AI agents that can perceive and understand a variety of environments, then take actions to achieve an instructed goal.<br><a href="https://arxiv.org/abs/2312.06685">Causal-CoG</a>, <a href="https://arxiv.org/abs/2410.00363">Likelihood Composition</a>, <a href="https://arxiv.org/pdf/2507.07998">PyVision</a></li>
-        </ul>
-              </td>
-            </tr>
-          </tbody></table> -->
-          
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <h2>News</h2>
-              <ul>
-        <li><strong>[Sept. 2026]</strong> Serve as an Area Chair at ICLR 2027.</li>
-        <li><strong>[Feb. 2026]</strong> PyVision-RL is released, inlcuding code, models, and data.</li>
-        <li><strong>[Oct. 2025]</strong> PyVision is received as Poster by MTI-LLM Workshop@NeurIPS 2025.</li>
-        <li><strong>[March. 2025]</strong> We released LeX-Art, a framework for aesthetic, high fidelity text image generation. Data, code, model, benchmark have been open-sourced.</li>
-        <li><strong>[Sept. 2024]</strong> Likelihood Composition is accepted by EMNLP 2024 as findings.</li>
-        <li><strong>[May 2024]</strong> Give a talk of Causal-CoG at CCVL@JHU's group meeting.</li>
-                <li><strong>[April 2024]</strong> Causal-CoG is accepted by CVPR 2024 as Poster (Highlight, top 2.8%).</li>
-        <li><strong>[Dec. 2023]</strong> Join Shanghai AI Lab as a research intern.</li>
-              </ul>
-            </td>
-          </tr>
-        </tbody></table>
-        
-        <hr>
-        
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <!-- 原来的标题改为 Tab 按钮 -->
-              <div class="tab-container">
-                <button class="tab-btn active" onclick="switchTab('highlight')">Highlight Publications</button>
-                <button class="tab-btn" onclick="switchTab('all')">All Publications</button>
-                <button class="tab-btn" onclick="switchTab('blog')">Blogs</button>
-              </div>
-            </td>
-          </tr>
-        </tbody></table>
-
-        <!-- 这里开始是Publication列表，我们使用多个 tbody 来分组 -->
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          
-          <!-- 1. Highlight Papers (默认显示) -->
-          <tbody id="pubs-highlight">
-
-            <tr>
-              <td style="padding:20px;width:35%;vertical-align:middle">
-                  <img src='images/pyvision-rl.jpeg' width="250">
-              </td>
-              <td style="padding:20px;width:65%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2503.21749">
-                  <papertitle>PyVision-RL: Forging Open Agentic Vision Models via RL</papertitle>
-                </a>
-                <br>
-                <strong>Shitian Zhao*</strong>,
-                <a>Shaoheng Lin*</a>,
-                <a>Haoquan Zhang</a>,
-                <a>Ming Li</a>,
-                <a>Wenshuo Peng</a>,
-                <a>Kaipeng Zhang</a>,
-                <a>Chen Wei</a>,
-                <br>
-                <em>ICML</em>, 2026
-                <br> 
-                <a href="https://arxiv.org/abs/2602.20739">arXiv</a> /
-                <a href="https://github.com/agents-x-project/PyVision-RL">code</a>
-                <p></p>
-              </td>
-            </tr>
-            
-            <tr>
-              <td style="padding:20px;width:35%;vertical-align:middle">
-                  <img src='images/pyvision.jpeg' width="250">
-              </td>
-              <td style="padding:20px;width:65%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2503.21749">
-                  <papertitle>PyVision: Agentic Vision with Dynamic Tooling</papertitle>
-                </a>
-                <br>
-                <strong>Shitian Zhao*</strong>,
-                <a>Haoquan Zhang*</a>,
-                <a>Shaoheng Lin*</a>,
-                <a>Ming Li*</a>,
-                <a>Qilong Wu*</a>,
-                <a>Kaipeng Zhang</a>,
-                <a>Chen Wei</a>,
-                <br>
-                <em>MTI-LLM@NeurIPS</em>, 2025
-                <br> 
-                <a href="https://arxiv.org/pdf/2507.07998">arXiv</a> /
-                <a href="https://github.com/agents-x-project/PyVision">code</a> /
-                <a href="https://agent-x.space/pyvision/">project page</a> /
-                <a href="https://huggingface.co/spaces/Agents-X/PyVision">Online Demo</a>
-                <p></p>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:20px;width:35%;vertical-align:middle">
-                  <img src='images/Causal_CoG.png' width="250">
-              </td>
-              <td style="padding:20px;width:65%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2312.06685">
-                  <papertitle>Causal-CoG: A Causal-Effect Look at Context Generation for Boosting Multi-modal Language Models</papertitle>
-                </a>
-                <br>
-                <strong>Shitian Zhao</strong>,
-                <a href="https://lizw14.github.io/">Zhuowan Li</a>,
-                <a>Yadong Lu</a>,
-                <a href="https://cs.jhu.edu/~ayuille/">Alan Yuille</a>,
-                <a href="https://wangyan921.github.io/">Yan Wang</a>
-                <br>
-                <em>CVPR (Poster Highlight, top 2.8%)</em>, 2024
-                <br>       
-                <a href="https://arxiv.org/abs/2312.06685">arXiv</a> /
-                <a href="https://github.com/zhaoshitian/Causal-CoG">code</a>
-                <p></p>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:20px;width:35%;vertical-align:middle">
-                  <img src='images/teaser.jpeg' width="250">
-              </td>
-              <td style="padding:20px;width:65%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2503.21749">
-                  <papertitle>LeX-Art: Rethinking Text Generation via Scalable High-Quality Data Synthesis</papertitle>
-                </a>
-                <br>
-                <strong>Shitian Zhao*</strong>,
-                <a>Qilong Wu*</a>,
-                <a>Xinyue Li*</a>,
-                <a>Bo Zhang</a>,
-                <a>Ming Li</a>,
-                <a>Qi Qin</a>,
-                <a>Dongyang Liu</a>,
-                <a>Kaipeng Zhang</a>,
-                <a>Hongsheng Li</a>,
-                <a>Yu Qiao</a>,
-                <a>Peng Gao</a>,
-                <a>Bin Fu</a>,
-                <a>Zhen Li</a>,
-                <br>
-                <em>Preprint</em>, 2025
-                <br> 
-                <a href="https://arxiv.org/abs/2503.21749">arXiv</a> /
-                <a href="https://github.com/zhaoshitian/LeX-Art">code</a> /
-                <a href="https://zhaoshitian.github.io/lexart/">project page</a> /
-                <a href="https://huggingface.co/X-ART">huggingface</a>
-                <p></p>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:20px;width:35%;vertical-align:middle">
-                  <img src='images/lumina_mgpt.png' width="250">
-              </td>
-              <td style="padding:20px;width:65%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2402.05935">
-                  <papertitle>Lumina-mGPT: Illuminate Flexible Photorealistic Text-to-Image Generation with Multimodal Generative Pretraining</papertitle>
-                </a>
-                <br>
-                <a>Dongyang Liu*</a>,
-                <strong>Shitian Zhao*</strong>,
-                <a>Le Zhuo*</a>,
-                <a>Weifeng Lin*</a>,
-                <a>Hongsheng Li</a>,
-                <a>Yu Qiao</a>,
-                <a>Peng Gao*</a>
-                <br>
-                Preprint
-                <br>
-                <a href="https://arxiv.org/abs/2408.02657">arXiv</a> /
-                <a href="https://github.com/Alpha-VLLM/Lumina-mGPT">code</a>
-                <p></p>
-              </td>
-            </tr>
-          </tbody>
-
-          <!-- 2. Other Papers (点击 All 时显示，Highlight时隐藏) -->
-          <!-- 默认加上 style="display:none;" -->
-          <tbody id="pubs-other" style="display:none;">
-            <tr>
-              <td style="padding:20px;width:35%;vertical-align:middle">
-                  <img src='images/like.jpeg' width="250">
-              </td>
-              <td style="padding:20px;width:65%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2312.06685">
-                  <papertitle>Unleashing the Potentials of Likelihood Composition for Multi-modal Language Models</papertitle>
-                </a>
-                <br>
-                <strong>Shitian Zhao</strong>,
-                <a>Renrui Zhang</a>,
-                <a>Xu Luo</a>,
-                <a>Yan Wang</a>,
-                <a>Shanghang Zhang</a>,
-                <a>Peng Gao</a>
-                <br>
-                <em>EMNLP Findings</em>, 2024
-                <br> 
-                <a href="https://arxiv.org/abs/2410.00363">arXiv</a> /
-                <a href="https://github.com/zhaoshitian/Likelihood-Composition-Toolkit">code</a>
-                <p></p>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:20px;width:35%;vertical-align:middle">
-                  <img src='images/PixWizard.jpeg' width="250">
-              </td>
-              <td style="padding:20px;width:65%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2409.15278">
-                  <papertitle>PixWizard: Versatile Image-to-Image Visual Assistant with Open-Language Instructions</papertitle>
-                </a>
-                <br>
-                <a>Weifeng Lin*</a>,
-                <a>Xinyu Wei*</a>,
-                <a>Renrui Zhang*</a>,
-                <a>Le Zhuo</a>,
-                <strong>Shitian Zhao</strong>,
-                <a>Siyuan Huang</a>,
-                <a>Junlin Xie</a>,
-                <a>Yu Qiao</a>,
-                <a>Peng Gao</a>,
-                <a>Hongsheng Li</a>
-                <br>
-                <em>ICLR</em>, 2025
-                <br>       
-                <a href="https://arxiv.org/abs/2409.15278">arXiv</a> /
-                <a href="https://github.com/AFeng-x/PixWizard">code</a>
-                <p></p>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:20px;width:35%;vertical-align:middle">
-                  <img src='images/sphinx_x.png' width="250">
-              </td>
-              <td style="padding:20px;width:65%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2402.05935">
-                  <papertitle>SPHINX-X: Scaling Data and Parameters for a Family of Multi-modal Large Language Models</papertitle>
-                </a>
-                <br>
-                <a>Dongyang Liu*</a>,
-                <a>Longtian Qiu*</a>,
-                <a>Siyuan Huang*</a>,
-                <a>Weifeng Lin*</a>,
-                <strong>Shitian Zhao</strong>,
-                <a>Shijie Geng</a>,
-                <a>Ziyi Lin</a>,
-                <a>Peng Jin</a>,
-                <a>Kaipeng Zhang</a>,
-                <a>Wenqi Shao</a>,
-                <a>Chao Xu</a>,
-                <a>Conghui He</a>,
-                <a>Junjun He</a>,
-                <a>Hao Shao</a>,
-                <a>Pan Lu</a>,
-                <a>Hongsheng Li</a>,
-                <a>Yu Qiao</a>,
-                <a>Peng Gao*</a>
-                <br>
-                <em>ICML</em>, 2024
-                <br>
-                <a href="https://arxiv.org/abs/2402.05935">arXiv</a> /
-                <a href="https://github.com/Alpha-VLLM/LLaMA2-Accessory">code</a>
-                <p></p>
-              </td>
-            </tr>
-          </tbody>
-
-          <!-- 3. Blogs (点击 Blogs 时显示，其他时隐藏) -->
-          <tbody id="pubs-blogs" style="display:none;">
-            <tr>
-              <td style="padding:20px;width:35%;vertical-align:middle">
-                  <!-- 示例Blog图片 -->
-                  <img src='images/favicon/favicon.ico' width="100" style="opacity:0.5"> 
-              </td>
-              <td style="padding:20px;width:65%;vertical-align:middle">
-                <a href="#">
-                  <papertitle>Coming Soon</papertitle>
-                </a>
-                <!-- <br>
-                <strong>Shitian Zhao</strong>
-                <br>
-                <em>Personal Blog</em>, 2025
-                <br>
-                <p>A deep dive into the future of agentic vision systems and how dynamic tooling changes the landscape of AI reasoning.</p>
-                <p></p> -->
-              </td>
-            </tr>
-          </tbody>
-
-        </table>
-
-        <hr>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <h2>Professional Service</h2>
-              <ul>
-                  <li>Area Chair at ICLR2027.</li>
-                  <li>Reviewer at NeurIPS2024, CVPR2025.</li>
-              </ul>
-            </td>
-          </tr>
-        </tbody></table>
-        
-        <hr>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <h2>Talks & Presentations</h2>
-            <ul>
-              <li><a href="https://docs.google.com/presentation/d/1XBtl9bWhFq1olp5QpK4Ka35ohQuhDP8nBQFbrOeUqyY/edit?usp=drive_link">Causal-CoG: A Causal-Effect Look at Context Generation for Boosting Multi-modal Language Models</a>, Group meeting @ CCVL, Johns Hopkins University</li>
-              <li><a href="https://n8c4mpqf19.feishu.cn/slides/CySHsjM69l8rxfd1x1wcSAyWnch?from=from_copylink">Lumina-mGPT: Illuminate Flexible Photorealistic Text-to-Image Generation with Multimodal Generative Pretraining</a>, Group meeting @ CCVL, Johns Hopkins University</li>
-            </ul>
-            </td>
-          </tr>
-        </tbody></table>
-        
-        <hr>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <h2>Honors & Awards</h2>
-              <ul>
-                  <li>Outstanding Graduate Thesis @ ECNU</li>
-                  <li>Excellent Student Scholarship (the first year in my undergraduate journey)</li>
-                  <li>The Third Prize, Province Level, China Undergraduate Mathematical Contest in Modeling</li>
-                  <li>The Second Prize, Province Level, Chinese High School Mathematics League, 2018</li>
-                <li>The Second Prize, Province Level, Chinese High School Mathematics League, 2019</li>
-              </ul>
-            </td>
-          </tr>
-        </tbody></table>
-        
-        <hr>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <h2>Misc</h2>
-              <ul>
-                  <li>I used to be an actor @ Yang Zhi Shui Chinese Drama Club, ECNU. Our drama, <a href="https://www.thepaper.cn/newsDetail_forward_19296186">"Online Tragedy" (《线上悲剧》)</a>, won the Best Online Creative Award at The 18th Shanghai College Students Drama Festival. In the play, my role is the male lead, Andrei (安德烈), a Russian revolutionary youth. </li>
-                  <li>During the summer of 2021, I joined the ecology research team from ECNU on multiple field investigations to Zhoushan Island in Zhejiang Province, primarily focusing on studying the distribution of local anteater populations. <a href="https://www.ecnu.edu.cn/info/1094/67863.htm">Finally, this research is published as a paper.</a></li>
-              </ul>
-            </td>
-          </tr>
-        </tbody></table>
-        
-      <div id="footer">
-        <div id="footer-text"></div>
+  <main class="layout" id="main" tabindex="-1">
+    <section class="profile" id="about" aria-labelledby="name">
+      <div class="profile-heading">
+        <p class="affiliation"><a href="https://www.rice.edu/">Rice University</a></p>
+        <h1 id="name">Shitian Zhao <span lang="zh-CN">赵世天</span></h1>
       </div>
-      © Shitian Zhao
-    
-      <div class="container">
-        <div style="display:inline-block;width:600px;">
-          <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=sBNAoOp0z7WjCjePyIbth7sECqthsXr6e_SQ4G_VBhA&cl=ffffff&w=a"></script>
+
+      <a class="profile-photo" href="images/zst.jpg" aria-label="View Shitian Zhao’s full-size portrait">
+        <img src="images/homepage/portrait.webp" width="640" height="853" alt="Shitian Zhao"
+          fetchpriority="high">
+      </a>
+
+      <div class="profile-summary">
+        <p class="profile-intro">I’m a computer science PhD student advised by
+          <a href="https://weichen582.github.io/">Chen Wei</a>. My research focuses on
+          reinforcement learning and generative modeling.</p>
+
+        <div class="profile-actions">
+          <a class="button button-primary" href="https://drive.google.com/file/d/1_-pErNS177istz4mgLH4mMg-Wfeptwmr/view?usp=sharing">View CV</a>
+          <a class="button" href="https://scholar.google.com/citations?user=84t2PkoAAAAJ&amp;hl=en">Google Scholar</a>
+          <a class="button" href="mailto:zhaosh5t5an@gmail.com">Email</a>
+        </div>
+
+        <ul class="profile-links" aria-label="Social and developer profiles">
+          <li><a href="https://github.com/zhaoshitian/">GitHub</a></li>
+          <li><a href="https://huggingface.co/stzhao">Hugging Face</a></li>
+          <li><a href="https://www.linkedin.com/in/%E4%B8%96%E5%A4%A9-%E8%B5%B5-6481b4213/">LinkedIn</a></li>
+          <li><a href="https://twitter.com/zst96687522">Twitter</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title">Research</h2>
+        <div class="publication-filter" role="group" aria-label="Filter publications" hidden>
+          <button type="button" aria-controls="pubs-highlight" aria-pressed="true">Selected</button>
+          <button type="button" aria-controls="pubs-highlight" aria-pressed="false" data-show-all>All publications</button>
         </div>
       </div>
 
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
-        <td style="padding:0px">
-          <br>
-          <p style="text-align:right;font-size:small;">
-            Website theme stolen from <a href="https://jonbarron.info/">Jon Barron</a>.
-          </p>
-        </td>
-      </tr>
-    </tbody></table>
+      <ul class="publications" id="pubs-highlight">
+        <li class="publication">
+          <div class="publication-image">
+            <img src="images/homepage/pyvision-rl.webp" width="473" height="413" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="publication-body">
+            <p class="venue">ICML 2026</p>
+            <h3><a href="https://arxiv.org/abs/2602.20739">PyVision-RL: Forging Open Agentic Vision Models via RL</a></h3>
+            <p class="authors"><strong>Shitian Zhao*</strong>, Shaoheng Lin*, Haoquan Zhang, Ming Li, Wenshuo Peng, Kaipeng Zhang, Chen Wei</p>
+            <ul class="paper-links" aria-label="PyVision-RL resources">
+              <li><a href="https://arxiv.org/abs/2602.20739">arXiv</a></li>
+              <li><a href="https://github.com/agents-x-project/PyVision-RL">Code</a></li>
+            </ul>
+          </div>
+        </li>
 
-      </td>
-    </tr>
-  </table>
+        <li class="publication">
+          <div class="publication-image">
+            <img src="images/homepage/pyvision.webp" width="558" height="480" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="publication-body">
+            <p class="venue">MTI-LLM Workshop at NeurIPS 2025</p>
+            <h3><a href="https://arxiv.org/abs/2507.07998">PyVision: Agentic Vision with Dynamic Tooling</a></h3>
+            <p class="authors"><strong>Shitian Zhao*</strong>, Haoquan Zhang*, Shaoheng Lin*, Ming Li*, Qilong Wu*, Kaipeng Zhang, Chen Wei</p>
+            <ul class="paper-links" aria-label="PyVision resources">
+              <li><a href="https://arxiv.org/abs/2507.07998">arXiv</a></li>
+              <li><a href="https://github.com/agents-x-project/PyVision">Code</a></li>
+              <li><a href="https://agent-x.space/pyvision/">Project</a></li>
+              <li><a href="https://huggingface.co/spaces/Agents-X/PyVision">Demo</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="publication">
+          <div class="publication-image">
+            <img src="images/homepage/Causal_CoG.webp" width="640" height="285" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="publication-body">
+            <p class="venue">CVPR 2024 · Poster Highlight (top 2.8%)</p>
+            <h3><a href="https://arxiv.org/abs/2312.06685">Causal-CoG: A Causal-Effect Look at Context Generation for Boosting Multi-modal Language Models</a></h3>
+            <p class="authors"><strong>Shitian Zhao</strong>, <a href="https://lizw14.github.io/">Zhuowan Li</a>, Yadong Lu, <a href="https://cs.jhu.edu/~ayuille/">Alan Yuille</a>, <a href="https://wangyan921.github.io/">Yan Wang</a></p>
+            <ul class="paper-links" aria-label="Causal-CoG resources">
+              <li><a href="https://arxiv.org/abs/2312.06685">arXiv</a></li>
+              <li><a href="https://github.com/zhaoshitian/Causal-CoG">Code</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="publication">
+          <div class="publication-image">
+            <img src="images/homepage/teaser.webp" width="640" height="418" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="publication-body">
+            <p class="venue">Preprint · 2025</p>
+            <h3><a href="https://arxiv.org/abs/2503.21749">LeX-Art: Rethinking Text Generation via Scalable High-Quality Data Synthesis</a></h3>
+            <p class="authors"><strong>Shitian Zhao*</strong>, Qilong Wu*, Xinyue Li*, Bo Zhang, Ming Li, Qi Qin, Dongyang Liu, Kaipeng Zhang, Hongsheng Li, Yu Qiao, Peng Gao, Bin Fu, Zhen Li</p>
+            <ul class="paper-links" aria-label="LeX-Art resources">
+              <li><a href="https://arxiv.org/abs/2503.21749">arXiv</a></li>
+              <li><a href="https://github.com/zhaoshitian/LeX-Art">Code</a></li>
+              <li><a href="lexart/">Project</a></li>
+              <li><a href="https://huggingface.co/X-ART">Hugging Face</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="publication">
+          <div class="publication-image">
+            <img src="images/homepage/lumina_mgpt.webp" width="503" height="480" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="publication-body">
+            <p class="venue">Preprint · 2024</p>
+            <h3><a href="https://arxiv.org/abs/2408.02657">Lumina-mGPT: Illuminate Flexible Photorealistic Text-to-Image Generation with Multimodal Generative Pretraining</a></h3>
+            <p class="authors">Dongyang Liu*, <strong>Shitian Zhao*</strong>, Le Zhuo*, Weifeng Lin*, Hongsheng Li, Yu Qiao, Peng Gao*</p>
+            <ul class="paper-links" aria-label="Lumina-mGPT resources">
+              <li><a href="https://arxiv.org/abs/2408.02657">arXiv</a></li>
+              <li><a href="https://github.com/Alpha-VLLM/Lumina-mGPT">Code</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="publication" id="pubs-other" data-additional>
+          <div class="publication-image">
+            <img src="images/homepage/like.webp" width="640" height="464" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="publication-body">
+            <p class="venue">EMNLP Findings 2024</p>
+            <h3><a href="https://arxiv.org/abs/2410.00363">Unleashing the Potentials of Likelihood Composition for Multi-modal Language Models</a></h3>
+            <p class="authors"><strong>Shitian Zhao</strong>, Renrui Zhang, Xu Luo, Yan Wang, Shanghang Zhang, Peng Gao</p>
+            <ul class="paper-links" aria-label="Likelihood Composition resources">
+              <li><a href="https://arxiv.org/abs/2410.00363">arXiv</a></li>
+              <li><a href="https://github.com/zhaoshitian/Likelihood-Composition-Toolkit">Code</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="publication" data-additional>
+          <div class="publication-image">
+            <img src="images/homepage/PixWizard.webp" width="554" height="480" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="publication-body">
+            <p class="venue">ICLR 2025</p>
+            <h3><a href="https://arxiv.org/abs/2409.15278">PixWizard: Versatile Image-to-Image Visual Assistant with Open-Language Instructions</a></h3>
+            <p class="authors">Weifeng Lin*, Xinyu Wei*, Renrui Zhang*, Le Zhuo, <strong>Shitian Zhao</strong>, Siyuan Huang, Junlin Xie, Yu Qiao, Peng Gao, Hongsheng Li</p>
+            <ul class="paper-links" aria-label="PixWizard resources">
+              <li><a href="https://arxiv.org/abs/2409.15278">arXiv</a></li>
+              <li><a href="https://github.com/AFeng-x/PixWizard">Code</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="publication" data-additional>
+          <div class="publication-image">
+            <img src="images/homepage/sphinx_x.webp" width="454" height="312" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="publication-body">
+            <p class="venue">ICML 2024</p>
+            <h3><a href="https://arxiv.org/abs/2402.05935">SPHINX-X: Scaling Data and Parameters for a Family of Multi-modal Large Language Models</a></h3>
+            <p class="authors">Dongyang Liu*, Longtian Qiu*, Siyuan Huang*, Weifeng Lin*, <strong>Shitian Zhao</strong>, Shijie Geng, Ziyi Lin, Peng Jin, Kaipeng Zhang, Wenqi Shao, Chao Xu, Conghui He, Junjun He, Hao Shao, Pan Lu, Hongsheng Li, Yu Qiao, Peng Gao*</p>
+            <ul class="paper-links" aria-label="SPHINX-X resources">
+              <li><a href="https://arxiv.org/abs/2402.05935">arXiv</a></li>
+              <li><a href="https://github.com/Alpha-VLLM/LLaMA2-Accessory">Code</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="news" aria-labelledby="news-title">
+      <div class="section-heading">
+        <h2 id="news-title">News</h2>
+      </div>
+      <ul class="news-list">
+        <li><time datetime="2026-09">Sep 2026</time> <span>I’ll serve as an Area Chair at ICLR 2027.</span></li>
+        <li><time datetime="2026-02">Feb 2026</time> <span>We released PyVision-RL, along with its code, models, and data.</span></li>
+        <li><time datetime="2025-10">Oct 2025</time> <span>PyVision was accepted as a poster at the MTI-LLM Workshop at NeurIPS 2025.</span></li>
+        <li><time datetime="2025-03">Mar 2025</time> <span>We released <a href="lexart/">LeX-Art</a>, a framework for high-fidelity visual text generation, along with its data, code, model, and benchmark.</span></li>
+        <li><time datetime="2024-09">Sep 2024</time> <span>Likelihood Composition was accepted to Findings of EMNLP 2024.</span></li>
+        <li><time datetime="2024-05">May 2024</time> <span>I gave a talk on Causal-CoG at the CCVL group meeting at Johns Hopkins University.</span></li>
+        <li><time datetime="2024-04">Apr 2024</time> <span>Causal-CoG was accepted as a highlight poster at CVPR 2024 (top 2.8%).</span></li>
+        <li><time datetime="2023-12">Dec 2023</time> <span>I joined Shanghai AI Lab as a research intern.</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="background" aria-labelledby="background-title">
+      <div class="section-heading">
+        <h2 id="background-title">Background</h2>
+      </div>
+      <div class="background-grid">
+        <div class="background-column">
+          <section class="background-note" aria-labelledby="experience-title">
+            <h3 id="experience-title">Education &amp; experience</h3>
+            <p>During my gap year, I was a research intern at Shanghai AI Lab, mentored by
+              <a href="https://kpzhang93.github.io/">Kaipeng Zhang</a>. I earned my bachelor’s degree
+              in the summer of 2024 from <a href="https://english.ecnu.edu.cn/">East China Normal University</a>,
+              where I was supervised by <a href="https://wangyan921.github.io/">Yan Wang</a>.</p>
+            <p>I also interned at <a href="https://ccvl.jhu.edu/">CCVL at Johns Hopkins University</a>,
+              supervised by <a href="https://www.cs.jhu.edu/~ayuille/">Alan Yuille</a> and
+              <a href="https://lizw14.github.io/">Zhuowan Li</a>. I’m also learning about
+              infrastructure and mathematics.</p>
+          </section>
+
+          <section class="background-note" aria-labelledby="outside-title">
+            <h3 id="outside-title">Outside computer science</h3>
+            <p>At ECNU’s Yang Zhi Shui Chinese Drama Club, I played Andrei (<span lang="zh-CN">安德烈</span>) in
+              <a href="https://www.thepaper.cn/newsDetail_forward_19296186">Online Tragedy (<span lang="zh-CN">《线上悲剧》</span>)</a>,
+              which won the Best Online Creative Award at the 18th Shanghai College Students Drama Festival.</p>
+            <p>In summer 2021, I joined an ECNU ecology team for fieldwork on Zhoushan Island, Zhejiang.
+              The team later <a href="https://www.ecnu.edu.cn/info/1094/67863.htm">published research
+              on the role of termites in wood decomposition</a>.</p>
+          </section>
+        </div>
+
+        <div class="background-column">
+          <section class="background-note" aria-labelledby="service-title">
+            <h3 id="service-title">Professional service</h3>
+            <ul>
+              <li>Area Chair, ICLR 2027</li>
+              <li>Reviewer, NeurIPS 2024 and CVPR 2025</li>
+            </ul>
+          </section>
+
+          <section class="background-note" aria-labelledby="talks-title">
+            <h3 id="talks-title">Talks &amp; presentations</h3>
+            <p>CCVL group meetings, Johns Hopkins University</p>
+            <ul>
+              <li><a href="https://docs.google.com/presentation/d/1XBtl9bWhFq1olp5QpK4Ka35ohQuhDP8nBQFbrOeUqyY/edit?usp=drive_link">Causal-CoG</a></li>
+              <li><a href="https://n8c4mpqf19.feishu.cn/slides/CySHsjM69l8rxfd1x1wcSAyWnch?from=from_copylink">Lumina-mGPT</a></li>
+            </ul>
+          </section>
+
+          <section class="background-note" aria-labelledby="awards-title">
+            <h3 id="awards-title">Honors &amp; awards</h3>
+            <ul>
+              <li>Outstanding Graduate Thesis, ECNU</li>
+              <li>Excellent Student Scholarship, first undergraduate year</li>
+              <li>Provincial Third Prize, China Undergraduate Mathematical Contest in Modeling</li>
+              <li>Provincial Second Prize, Chinese High School Mathematics League (2018 and 2019)</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <figure class="research-quote">
+        <blockquote cite="https://arxiv.org/abs/1503.03585">
+          <p>“A central problem in machine learning involves modeling complex data-sets using highly flexible families of probability distributions in which learning, sampling, inference, and evaluation are still analytically or computationally tractable.”</p>
+        </blockquote>
+        <figcaption><cite><a href="https://arxiv.org/abs/1503.03585">Deep Unsupervised Learning using Nonequilibrium Thermodynamics</a></cite></figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="layout">
+      <div class="footer-inner">
+        <div>
+          <p>© Shitian Zhao</p>
+          <a href="mailto:zhaosh5t5an@gmail.com">zhaosh5t5an@gmail.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          <a href="https://jonbarron.info/">Original template by Jon Barron</a>
+        </div>
+      </div>
+      <div class="visitor-map">
+        <script id="clustrmaps" src="https://clustrmaps.com/map_v2.js?d=sBNAoOp0z7WjCjePyIbth7sECqthsXr6e_SQ4G_VBhA&amp;cl=ffffff&amp;w=a"></script>
+      </div>
+    </div>
+  </footer>
 </body>
-
 </html>
